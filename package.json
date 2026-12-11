@@ -1,0 +1,65 @@
+{
+  "name": "@datanavo/social-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency open-source MCP server & CLI for bilingual TikTok/YouTube/Douyin/Bilibili comment intelligence, Douyin ID parsing, Bilibili BV/AV conversion, and YouTube Data API v3 comment pagination & quota planning.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./analyzers/comments": "./src/analyzers/comments.mjs",
+    "./tools/douyin-id": "./src/tools/douyin-id.mjs",
+    "./tools/bilibili-id": "./src/tools/bilibili-id.mjs",
+    "./tools/youtube-paginator": "./src/tools/youtube-paginator.mjs",
+    "./mcp-server": "./src/mcp-server.mjs"
+  },
+  "bin": {
+    "datanavo-social-mcp": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "start": "node ./bin/cli.mjs serve",
+    "serve": "node ./bin/cli.mjs serve",
+    "test": "node --test ./tests/all.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "DataNavoAPI",
+    "url": "https://datanavoapi.com/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/luhui111/datanavo-social-mcp.git"
+  },
+  "homepage": "https://datanavoapi.com/",
+  "bugs": {
+    "url": "https://github.com/luhui111/datanavo-social-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "tiktok",
+    "youtube",
+    "douyin",
+    "bilibili",
+    "comment-analyzer",
+    "social-media-api",
+    "ai-agents",
+    "youtube-comments",
+    "tiktok-comments",
+    "douyin-sec-uid",
+    "bilibili-bvid",
+    "claude-mcp",
+    "cursor-mcp"
+  ],
+  "files": [
+    "bin/",
+    "src/",
+    "LICENSE",
+    "README.md",
+    "README.zh-CN.md",
+    "smithery.yaml",
+    "glama.json"
+  ]
+}

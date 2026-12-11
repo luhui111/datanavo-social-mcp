@@ -1,0 +1,18 @@
+# Smithery configuration file: https://smithery.ai/docs/config#smitheryyaml
+
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      youtubeApiKey:
+        type: string
+        description: "Optional YouTube Data API v3 key for live commentThreads.list pagination. Offline tools (comment analysis, cross-video comparison, Douyin ID parsing, Bilibili BV/AV conversion, YouTube quota calculator, and dry-run/fixture mode) work with zero API keys."
+    required: []
+  commandFunction: |-
+    (config) => ({
+      command: "npx",
+      args: ["-y", "@datanavo/social-mcp", "serve"],
+      env: config.youtubeApiKey ? { YOUTUBE_API_KEY: config.youtubeApiKey } : {}
+    })
+  exampleConfig: {}

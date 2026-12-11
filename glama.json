@@ -1,0 +1,20 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "name": "@datanavo/social-mcp",
+  "description": "Zero-dependency MCP server & CLI for bilingual (EN/ZH) TikTok, YouTube, Douyin, and Bilibili comment intelligence, Douyin URL/sec_uid parsing, exact Bilibili BV/AV conversion, and YouTube Data API v3 comment pagination & quota planning.",
+  "maintainers": [
+    "luhui111"
+  ],
+  "repository": "https://github.com/luhui111/datanavo-social-mcp",
+  "homepage": "https://datanavoapi.com/",
+  "license": "MIT",
+  "runtime": "node",
+  "transport": "stdio",
+  "tools": [
+    "analyze_comments",
+    "compare_comment_sets",
+    "parse_douyin_identifier",
+    "convert_bilibili_id",
+    "youtube_comment_quota_and_paginate"
+  ]
+}
