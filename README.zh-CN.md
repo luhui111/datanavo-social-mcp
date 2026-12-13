@@ -15,10 +15,10 @@
 
 ## AI 客户端配置（MCP）
 
-需要 Node.js 18 或更高版本及 `npx`。首次运行会从 GitHub 下载固定版本。npm 12 需要加上 `--allow-remote=root`，仅本次运行允许直接下载，示例已包含该参数。先在终端验证安装，输出应包含 `BV17x411w7KC`。
+需要 Node.js 18 或更高版本及 `npx`。首次运行会从 npm 下载 [@datanavo/social-mcp](https://www.npmjs.com/package/@datanavo/social-mcp)。先在终端验证安装，输出应包含 `BV17x411w7KC`。
 
 ```bash
-npx -y --allow-remote=root https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 convert-bvid av170001
+npx -y @datanavo/social-mcp convert-bvid av170001
 ```
 
 选用下方对应客户端的配置，合并到已有设置并重启客户端。连接成功后可看到 5 个工具。`serve` 会等待客户端通过标准输入发送消息，终端没有欢迎语是正常现象。仅在实时获取 YouTube 评论时，才需在客户端本地设置环境变量 `YOUTUBE_API_KEY`。
@@ -32,7 +32,7 @@ npx -y --allow-remote=root https://codeload.github.com/luhui111/datanavo-social-
   "mcpServers": {
     "datanavo-social": {
       "command": "npx",
-      "args": ["-y", "--allow-remote=root", "https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6", "serve"]
+      "args": ["-y", "@datanavo/social-mcp", "serve"]
     }
   }
 }
@@ -47,7 +47,7 @@ npx -y --allow-remote=root https://codeload.github.com/luhui111/datanavo-social-
   "mcpServers": {
     "datanavo-social": {
       "command": "npx",
-      "args": ["-y", "--allow-remote=root", "https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6", "serve"]
+      "args": ["-y", "@datanavo/social-mcp", "serve"]
     }
   }
 }
@@ -60,7 +60,15 @@ npx -y --allow-remote=root https://codeload.github.com/luhui111/datanavo-social-
 ```toml
 [mcp_servers.datanavo_social]
 command = "npx"
-args = ["-y", "--allow-remote=root", "https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6", "serve"]
+args = ["-y", "@datanavo/social-mcp", "serve"]
+```
+
+### 从 GitHub 安装固定版本
+
+如果 npm 镜像尚未同步，可用以下命令从 GitHub 下载固定版本并启动服务。下载授权仅适用于本次命令。
+
+```bash
+npx -y --allow-remote=root https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 serve
 ```
 
 ---
@@ -96,25 +104,25 @@ args = ["-y", "--allow-remote=root", "https://codeload.github.com/luhui111/datan
 
 ```bash
 # 启动 MCP stdio 服务
-npx -y --allow-remote=root https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 serve
+npx -y @datanavo/social-mcp serve
 
 # 分析评论文件（支持 .txt / .json / .csv）
-npx -y --allow-remote=root https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 analyze ./douyin_comments.txt --platform douyin
-npx -y --allow-remote=root https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 analyze ./tiktok_comments.csv --format summary-csv > summary.csv
-npx -y --allow-remote=root https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 analyze ./tiktok_comments.csv --format rows-csv > rows.csv
+npx -y @datanavo/social-mcp analyze ./douyin_comments.txt --platform douyin
+npx -y @datanavo/social-mcp analyze ./tiktok_comments.csv --format summary-csv > summary.csv
+npx -y @datanavo/social-mcp analyze ./tiktok_comments.csv --format rows-csv > rows.csv
 
 # 跨平台对比（如 TikTok vs YouTube）
-npx -y --allow-remote=root https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 analyze ./tiktok.txt --label TikTok --compare ./youtube.txt --compare-label YouTube
+npx -y @datanavo/social-mcp analyze ./tiktok.txt --label TikTok --compare ./youtube.txt --compare-label YouTube
 
 # 解析抖音分享文案 / 链接 / sec_uid
-npx -y --allow-remote=root https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 parse-douyin "8.45 复制打开抖音，看看【某博主】的作品 https://v.douyin.com/iRNBho6u/"
+npx -y @datanavo/social-mcp parse-douyin "8.45 复制打开抖音，看看【某博主】的作品 https://v.douyin.com/iRNBho6u/"
 
 # B站 BV / AV 离线互转
-npx -y --allow-remote=root https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 convert-bvid BV17x411w7KC
-npx -y --allow-remote=root https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 convert-bvid av170001
+npx -y @datanavo/social-mcp convert-bvid BV17x411w7KC
+npx -y @datanavo/social-mcp convert-bvid av170001
 
 # 计算 YouTube Data API v3 评论拉取配额
-npx -y --allow-remote=root https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 yt-quota 20000 --page-size 100 --replies 50
+npx -y @datanavo/social-mcp yt-quota 20000 --page-size 100 --replies 50
 ```
 
 ---

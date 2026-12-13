@@ -15,10 +15,10 @@ Built and maintained by **[DataNavoAPI](https://datanavoapi.com/)**.
 
 ## MCP Client Setup
 
-Use Node.js 18 or later with `npx`. The first run downloads a pinned revision from GitHub. On npm 12, `--allow-remote=root` permits the direct download for this command only. Check the installation in a terminal. The output should include `BV17x411w7KC`.
+Use Node.js 18 or later with `npx`. The first run downloads [@datanavo/social-mcp](https://www.npmjs.com/package/@datanavo/social-mcp) from npm. Check the installation in a terminal. The output should include `BV17x411w7KC`.
 
 ```bash
-npx -y --allow-remote=root https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 convert-bvid av170001
+npx -y @datanavo/social-mcp convert-bvid av170001
 ```
 
 Merge the example for your client into its existing settings and restart it. You should see five tools. The `serve` command waits silently for messages on standard input. Set `YOUTUBE_API_KEY` in your client's local environment only for live YouTube comment fetching.
@@ -32,7 +32,7 @@ Add to `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS)
   "mcpServers": {
     "datanavo-social": {
       "command": "npx",
-      "args": ["-y", "--allow-remote=root", "https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6", "serve"]
+      "args": ["-y", "@datanavo/social-mcp", "serve"]
     }
   }
 }
@@ -47,7 +47,7 @@ Add to `.cursor/mcp.json` in your workspace (or global Cursor MCP settings):
   "mcpServers": {
     "datanavo-social": {
       "command": "npx",
-      "args": ["-y", "--allow-remote=root", "https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6", "serve"]
+      "args": ["-y", "@datanavo/social-mcp", "serve"]
     }
   }
 }
@@ -60,7 +60,7 @@ Add to `~/.codex/config.toml`:
 ```toml
 [mcp_servers.datanavo_social]
 command = "npx"
-args = ["-y", "--allow-remote=root", "https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6", "serve"]
+args = ["-y", "@datanavo/social-mcp", "serve"]
 ```
 
 ### Running from a Git checkout
@@ -69,6 +69,14 @@ From the repository root, run the server directly with Node.js.
 
 ```bash
 node ./bin/cli.mjs serve
+```
+
+### GitHub fallback
+
+If your npm mirror has not synced the package, start the server from this pinned GitHub archive. The download permission applies to this command only.
+
+```bash
+npx -y --allow-remote=root https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 serve
 ```
 
 ---
@@ -121,25 +129,25 @@ Most comment tools stop at a 3-bucket sentiment score (`positive / neutral / neg
 
 ```bash
 # Start MCP server over stdio
-npx -y --allow-remote=root https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 serve
+npx -y @datanavo/social-mcp serve
 
 # Analyze comments from .txt, .json, or .csv
-npx -y --allow-remote=root https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 analyze ./comments.txt --platform tiktok --format json
-npx -y --allow-remote=root https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 analyze ./comments.csv --format summary-csv > summary.csv
-npx -y --allow-remote=root https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 analyze ./comments.json --format rows-csv > categorized.csv
+npx -y @datanavo/social-mcp analyze ./comments.txt --platform tiktok --format json
+npx -y @datanavo/social-mcp analyze ./comments.csv --format summary-csv > summary.csv
+npx -y @datanavo/social-mcp analyze ./comments.json --format rows-csv > categorized.csv
 
 # Compare TikTok vs YouTube comment files
-npx -y --allow-remote=root https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 analyze ./tiktok.txt --label TikTok --compare ./youtube.txt --compare-label YouTube
+npx -y @datanavo/social-mcp analyze ./tiktok.txt --label TikTok --compare ./youtube.txt --compare-label YouTube
 
 # Parse a Douyin URL, share snippet, or identifier
-npx -y --allow-remote=root https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 parse-douyin "https://www.douyin.com/user/MS4wLjABAAAAexample1234567890abcdef?modal_id=7312345678901234567"
+npx -y @datanavo/social-mcp parse-douyin "https://www.douyin.com/user/MS4wLjABAAAAexample1234567890abcdef?modal_id=7312345678901234567"
 
 # Convert Bilibili BV <-> av
-npx -y --allow-remote=root https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 convert-bvid BV17x411w7KC
-npx -y --allow-remote=root https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 convert-bvid av170001
+npx -y @datanavo/social-mcp convert-bvid BV17x411w7KC
+npx -y @datanavo/social-mcp convert-bvid av170001
 
 # Calculate YouTube Data API v3 commentThreads.list quota
-npx -y --allow-remote=root https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 yt-quota 25000 --page-size 100 --replies 40
+npx -y @datanavo/social-mcp yt-quota 25000 --page-size 100 --replies 40
 ```
 
 ---
