@@ -1,6 +1,8 @@
-# `@datanavo/social-mcp` — Open-Source Social Media Comment Intelligence MCP Server & CLI
+# DataNavoAPI Social MCP — Open-Source Social Media Comment Intelligence MCP Server & CLI
 
-> English | [简体中文](./README.zh-CN.md)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/luhui111/datanavo-social-mcp)
+
+> English | [简体中文](https://github.com/luhui111/datanavo-social-mcp/blob/main/README.zh-CN.md)
 
 **Zero-dependency Model Context Protocol (MCP) server and CLI** for analyzing English & Chinese social media comments (TikTok, YouTube, Douyin, Bilibili), parsing Douyin identifiers (`sec_uid` / `aweme_id` / `modal_id` / `v.douyin.com`), converting Bilibili `BV1...` ↔ `av...` IDs offline, and planning or running resilient YouTube Data API v3 comment pagination.
 
@@ -11,7 +13,67 @@ Built and maintained by **[DataNavoAPI](https://datanavoapi.com/)**.
 
 ---
 
-## Why `@datanavo/social-mcp`?
+## MCP Client Setup
+
+Use Node.js 18 or later with `npx`. The first run downloads a pinned revision from GitHub. Check the installation in a terminal. The output should include `BV17x411w7KC`.
+
+```bash
+npx -y https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 convert-bvid av170001
+```
+
+Merge the example for your client into its existing settings and restart it. You should see five tools. The `serve` command waits silently for messages on standard input. Set `YOUTUBE_API_KEY` in your client's local environment only for live YouTube comment fetching.
+
+### Claude Desktop
+
+Add to `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) or `%APPDATA%\Claude\claude_desktop_config.json` (Windows):
+
+```json
+{
+  "mcpServers": {
+    "datanavo-social": {
+      "command": "npx",
+      "args": ["-y", "https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6", "serve"]
+    }
+  }
+}
+```
+
+### Cursor
+
+Add to `.cursor/mcp.json` in your workspace (or global Cursor MCP settings):
+
+```json
+{
+  "mcpServers": {
+    "datanavo-social": {
+      "command": "npx",
+      "args": ["-y", "https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6", "serve"]
+    }
+  }
+}
+```
+
+### OpenAI Codex CLI
+
+Add to `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.datanavo_social]
+command = "npx"
+args = ["-y", "https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6", "serve"]
+```
+
+### Running from a Git checkout
+
+From the repository root, run the server directly with Node.js.
+
+```bash
+node ./bin/cli.mjs serve
+```
+
+---
+
+## Features
 
 Most comment tools stop at a 3-bucket sentiment score (`positive / neutral / negative`). Creators, TikTok Shop sellers, YouTube teams, and AI agents need **actionable comment structure**:
 
@@ -30,7 +92,7 @@ Most comment tools stop at a 3-bucket sentiment score (`positive / neutral / neg
 
 ## Quick Comparison
 
-| Capability | Basic Sentiment Counter | `@datanavo/social-mcp` (Local MIT) | [DataNavoAPI Comment Analysis](https://datanavoapi.com/comment-analysis/) (Managed) |
+| Capability | Basic Sentiment Counter | DataNavoAPI Social MCP (Local MIT) | [DataNavoAPI Comment Analysis](https://datanavoapi.com/comment-analysis/) (Managed) |
 | :--- | :--- | :--- | :--- |
 | Cost | Free / SaaS | **Free & Open Source (MIT)** | US$10 one-time (100 pages TikTok & YouTube) |
 | Bilingual EN + ZH intent categories | Rarely | **Yes** (6 categories + multi-label tags) | **Yes** |
@@ -42,58 +104,6 @@ Most comment tools stop at a 3-bucket sentiment score (`positive / neutral / neg
 
 ---
 
-## MCP Client Setup
-
-### Claude Desktop
-
-Add to `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) or `%APPDATA%\Claude\claude_desktop_config.json` (Windows):
-
-```json
-{
-  "mcpServers": {
-    "datanavo-social": {
-      "command": "npx",
-      "args": ["-y", "@datanavo/social-mcp", "serve"],
-      "env": {
-        "YOUTUBE_API_KEY": "OPTIONAL_ONLY_FOR_LIVE_YOUTUBE_PAGINATION"
-      }
-    }
-  }
-}
-```
-
-### Cursor
-
-Add to `.cursor/mcp.json` in your workspace (or global Cursor MCP settings):
-
-```json
-{
-  "mcpServers": {
-    "datanavo-social": {
-      "command": "npx",
-      "args": ["-y", "@datanavo/social-mcp", "serve"]
-    }
-  }
-}
-```
-
-### OpenAI Codex CLI
-
-Add to `~/.codex/config.toml`:
-
-```toml
-[mcp_servers.datanavo_social]
-command = "npx"
-args = ["-y", "@datanavo/social-mcp", "serve"]
-```
-
-### Running Locally from Source (No `npm install` Required)
-
-```bash
-node ./bin/cli.mjs serve
-```
-
----
 
 ## MCP Tools Reference
 
@@ -111,25 +121,25 @@ node ./bin/cli.mjs serve
 
 ```bash
 # Start MCP server over stdio
-npx @datanavo/social-mcp serve
+npx -y https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 serve
 
 # Analyze comments from .txt, .json, or .csv
-npx @datanavo/social-mcp analyze ./comments.txt --platform tiktok --format json
-npx @datanavo/social-mcp analyze ./comments.csv --format summary-csv > summary.csv
-npx @datanavo/social-mcp analyze ./comments.json --format rows-csv > categorized.csv
+npx -y https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 analyze ./comments.txt --platform tiktok --format json
+npx -y https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 analyze ./comments.csv --format summary-csv > summary.csv
+npx -y https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 analyze ./comments.json --format rows-csv > categorized.csv
 
 # Compare TikTok vs YouTube comment files
-npx @datanavo/social-mcp analyze ./tiktok.txt --label TikTok --compare ./youtube.txt --compare-label YouTube
+npx -y https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 analyze ./tiktok.txt --label TikTok --compare ./youtube.txt --compare-label YouTube
 
 # Parse a Douyin URL, share snippet, or identifier
-npx @datanavo/social-mcp parse-douyin "https://www.douyin.com/user/MS4wLjABAAAAexample1234567890abcdef?modal_id=7312345678901234567"
+npx -y https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 parse-douyin "https://www.douyin.com/user/MS4wLjABAAAAexample1234567890abcdef?modal_id=7312345678901234567"
 
 # Convert Bilibili BV <-> av
-npx @datanavo/social-mcp convert-bvid BV17x411w7KC
-npx @datanavo/social-mcp convert-bvid av170001
+npx -y https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 convert-bvid BV17x411w7KC
+npx -y https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 convert-bvid av170001
 
 # Calculate YouTube Data API v3 commentThreads.list quota
-npx @datanavo/social-mcp yt-quota 25000 --page-size 100 --replies 40
+npx -y https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 yt-quota 25000 --page-size 100 --replies 40
 ```
 
 ---

@@ -1,6 +1,8 @@
-# `@datanavo/social-mcp` — 开源社媒评论智能分析 MCP Server 与 CLI
+# DataNavoAPI Social MCP — 开源社媒评论智能分析 MCP Server 与 CLI
 
-> [English](./README.md) | 简体中文
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/luhui111/datanavo-social-mcp)
+
+> [English](https://github.com/luhui111/datanavo-social-mcp#readme) | 简体中文
 
 **零外部依赖的开源 Model Context Protocol (MCP) 服务端与命令行工具**，面向抖音、B站、TikTok Shop、YouTube 开发者、跨境运营与 AI Agent 工作流，提供中英双语评论结构化分析、抖音链接/ID 解析、B站 `BV`/`AV` 离线精确互转，以及 YouTube Data API v3 评论配额计算与分页拉取能力。
 
@@ -8,6 +10,58 @@
 
 - **需要批量抓取并分析 TikTok / YouTube 多页评论？** 查看 [DataNavoAPI 评论分析服务](https://datanavoapi.com/comment-analysis/)（一次性 US$10，包含 100 页 TikTok & YouTube 顶层评论分析）。
 - **想在浏览器里直接粘贴评论体验？** 使用免费的 [DataNavoAPI 在线评论分析工具](https://datanavoapi.com/tools/comment-analyzer/)。
+
+---
+
+## AI 客户端配置（MCP）
+
+需要 Node.js 18 或更高版本及 `npx`。首次运行会从 GitHub 下载固定版本。先在终端验证安装，输出应包含 `BV17x411w7KC`。
+
+```bash
+npx -y https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 convert-bvid av170001
+```
+
+选用下方对应客户端的配置，合并到已有设置并重启客户端。连接成功后可看到 5 个工具。`serve` 会等待客户端通过标准输入发送消息，终端没有欢迎语是正常现象。仅在实时获取 YouTube 评论时，才需在客户端本地设置环境变量 `YOUTUBE_API_KEY`。
+
+### Claude Desktop
+
+编辑 `~/Library/Application Support/Claude/claude_desktop_config.json`（macOS）或 `%APPDATA%\Claude\claude_desktop_config.json`（Windows）：
+
+```json
+{
+  "mcpServers": {
+    "datanavo-social": {
+      "command": "npx",
+      "args": ["-y", "https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6", "serve"]
+    }
+  }
+}
+```
+
+### Cursor
+
+在项目 `.cursor/mcp.json` 中添加：
+
+```json
+{
+  "mcpServers": {
+    "datanavo-social": {
+      "command": "npx",
+      "args": ["-y", "https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6", "serve"]
+    }
+  }
+}
+```
+
+### OpenAI Codex CLI
+
+在 `~/.codex/config.toml` 中添加：
+
+```toml
+[mcp_servers.datanavo_social]
+command = "npx"
+args = ["-y", "https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6", "serve"]
+```
 
 ---
 
@@ -37,76 +91,30 @@
 
 ---
 
-## AI 客户端配置（MCP）
-
-### Claude Desktop
-
-编辑 `~/Library/Application Support/Claude/claude_desktop_config.json`（macOS）或 `%APPDATA%\Claude\claude_desktop_config.json`（Windows）：
-
-```json
-{
-  "mcpServers": {
-    "datanavo-social": {
-      "command": "npx",
-      "args": ["-y", "@datanavo/social-mcp", "serve"],
-      "env": {
-        "YOUTUBE_API_KEY": "仅实时拉取YouTube评论时需要，其余工具全部免Key离线可用"
-      }
-    }
-  }
-}
-```
-
-### Cursor
-
-在项目 `.cursor/mcp.json` 中添加：
-
-```json
-{
-  "mcpServers": {
-    "datanavo-social": {
-      "command": "npx",
-      "args": ["-y", "@datanavo/social-mcp", "serve"]
-    }
-  }
-}
-```
-
-### OpenAI Codex CLI
-
-在 `~/.codex/config.toml` 中添加：
-
-```toml
-[mcp_servers.datanavo_social]
-command = "npx"
-args = ["-y", "@datanavo/social-mcp", "serve"]
-```
-
----
 
 ## 命令行快速上手（CLI）
 
 ```bash
 # 启动 MCP stdio 服务
-npx @datanavo/social-mcp serve
+npx -y https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 serve
 
 # 分析评论文件（支持 .txt / .json / .csv）
-npx @datanavo/social-mcp analyze ./douyin_comments.txt --platform douyin
-npx @datanavo/social-mcp analyze ./tiktok_comments.csv --format summary-csv > summary.csv
-npx @datanavo/social-mcp analyze ./tiktok_comments.csv --format rows-csv > rows.csv
+npx -y https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 analyze ./douyin_comments.txt --platform douyin
+npx -y https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 analyze ./tiktok_comments.csv --format summary-csv > summary.csv
+npx -y https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 analyze ./tiktok_comments.csv --format rows-csv > rows.csv
 
 # 跨平台对比（如 TikTok vs YouTube）
-npx @datanavo/social-mcp analyze ./tiktok.txt --label TikTok --compare ./youtube.txt --compare-label YouTube
+npx -y https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 analyze ./tiktok.txt --label TikTok --compare ./youtube.txt --compare-label YouTube
 
 # 解析抖音分享文案 / 链接 / sec_uid
-npx @datanavo/social-mcp parse-douyin "8.45 复制打开抖音，看看【某博主】的作品 https://v.douyin.com/iRNBho6u/"
+npx -y https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 parse-douyin "8.45 复制打开抖音，看看【某博主】的作品 https://v.douyin.com/iRNBho6u/"
 
 # B站 BV / AV 离线互转
-npx @datanavo/social-mcp convert-bvid BV17x411w7KC
-npx @datanavo/social-mcp convert-bvid av170001
+npx -y https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 convert-bvid BV17x411w7KC
+npx -y https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 convert-bvid av170001
 
 # 计算 YouTube Data API v3 评论拉取配额
-npx @datanavo/social-mcp yt-quota 20000 --page-size 100 --replies 50
+npx -y https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6 yt-quota 20000 --page-size 100 --replies 50
 ```
 
 ---
