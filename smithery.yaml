@@ -12,7 +12,7 @@ startCommand:
   commandFunction: |-
     (config) => ({
       command: "npx",
-      args: ["-y", "https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6", "serve"],
+      args: ["-y", "--allow-remote=root", "https://codeload.github.com/luhui111/datanavo-social-mcp/tar.gz/e2916999188ac0be1f77cbe1d7eccc5d7673f4c6", "serve"],
       env: config.youtubeApiKey ? { YOUTUBE_API_KEY: config.youtubeApiKey } : {}
     })
   exampleConfig: {}
